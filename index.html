@@ -2259,6 +2259,8 @@ function submitQuote(e) {
     担当者名: name,
     電話番号: tel,
     メールアドレス: email,
+    email: email,
+    _autoresponse: autoReplyText(company, name, 'お見積もりのご依頼', lines),
     内容: lines.join('\n')
   }, subject, lines, function () {
     btn.disabled = false;
@@ -2309,6 +2311,8 @@ function submitLarge(e) {
     担当者名: document.getElementById('lf-name').value.trim(),
     電話番号: document.getElementById('lf-tel').value.trim(),
     メールアドレス: document.getElementById('lf-email').value.trim(),
+    email: document.getElementById('lf-email').value.trim(),
+    _autoresponse: autoReplyText(document.getElementById('lf-company').value.trim(), document.getElementById('lf-name').value.trim(), '大型ブースのご相談', lines),
     内容: lines.join('\n')
   }, subject, lines, function () {
     document.getElementById('large-form').style.display = 'none';
@@ -2318,6 +2322,21 @@ function submitLarge(e) {
 
 /* フォーム送信: FormSubmit経由でサーバー送信し、失敗時のみメーラー起動にフォールバック */
 var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/info@t-filmart.co.jp';
+
+/* 送信者への自動返信（FormSubmit の _autoresponse。宛先は email 欄） */
+function autoReplyText(company, name, kind, lines) {
+  return company + '\n' + name + ' 様\n\n'
+    + 'このたびは NEIGHBOR（株式会社東京フィルムアート）に' + kind + 'をいただき、ありがとうございます。\n'
+    + '下記の内容で受け付けました。担当者より改めてご連絡いたします。\n'
+    + 'お見積もりは無料です。しつこい営業はいたしません。\n\n'
+    + '------------------------------\n'
+    + lines.join('\n') + '\n'
+    + '------------------------------\n\n'
+    + 'お急ぎの場合はお電話でもご相談いただけます。\n'
+    + '080-1238-9414（9:00〜21:00 土日祝も対応）\n\n'
+    + '※このメールは送信専用の自動返信です。ご返信の際は info@t-filmart.co.jp 宛にお送りください。\n\n'
+    + '株式会社東京フィルムアート\nhttps://neighbor-booth.jp/';
+}
 
 function sendLead(payload, subject, lines, onDone) {
   fetch(LEAD_ENDPOINT, {
