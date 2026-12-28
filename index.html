@@ -2281,6 +2281,12 @@ function goToLarge() {
 function submitLarge(e) {
   e.preventDefault();
 
+  // 連打による重複送信を防ぐ
+  var btn = document.querySelector('#large-form .submit-btn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = '送信中...';
+
   var lines = [
     '【NEIGHBOR 大型ブース相談（4小間以上）】',
     '',
@@ -2315,6 +2321,8 @@ function submitLarge(e) {
     _autoresponse: autoReplyText(document.getElementById('lf-company').value.trim(), document.getElementById('lf-name').value.trim(), '大型ブースのご相談', lines),
     内容: lines.join('\n')
   }, subject, lines, function () {
+    btn.disabled = false;
+    btn.textContent = '無料でこの内容を相談する →';
     document.getElementById('large-form').style.display = 'none';
     document.getElementById('large-success').style.display = 'block';
   });
